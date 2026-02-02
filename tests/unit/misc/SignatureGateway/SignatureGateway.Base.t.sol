@@ -3,6 +3,7 @@
 pragma solidity ^0.8.0;
 
 import 'tests/unit/Spoke/SpokeBase.t.sol';
+import {EIP712HashLib} from 'tests/utils/EIP712HashLib.sol';
 
 contract SignatureGatewayBaseTest is SpokeBase {
   ISignatureGateway public gateway;
@@ -135,52 +136,49 @@ contract SignatureGatewayBaseTest is SpokeBase {
     ISignatureGateway _gateway,
     EIP712Types.Supply memory _params
   ) internal view returns (bytes32) {
-    return _typedDataHash(_gateway, vm.eip712HashStruct('Supply', abi.encode(_params)));
+    return _typedDataHash(_gateway, EIP712HashLib.hashStruct(_params));
   }
 
   function _getTypedDataHash(
     ISignatureGateway _gateway,
     EIP712Types.Withdraw memory _params
   ) internal view returns (bytes32) {
-    return _typedDataHash(_gateway, vm.eip712HashStruct('Withdraw', abi.encode(_params)));
+    return _typedDataHash(_gateway, EIP712HashLib.hashStruct(_params));
   }
 
   function _getTypedDataHash(
     ISignatureGateway _gateway,
     EIP712Types.Borrow memory _params
   ) internal view returns (bytes32) {
-    return _typedDataHash(_gateway, vm.eip712HashStruct('Borrow', abi.encode(_params)));
+    return _typedDataHash(_gateway, EIP712HashLib.hashStruct(_params));
   }
 
   function _getTypedDataHash(
     ISignatureGateway _gateway,
     EIP712Types.Repay memory _params
   ) internal view returns (bytes32) {
-    return _typedDataHash(_gateway, vm.eip712HashStruct('Repay', abi.encode(_params)));
+    return _typedDataHash(_gateway, EIP712HashLib.hashStruct(_params));
   }
 
   function _getTypedDataHash(
     ISignatureGateway _gateway,
     EIP712Types.SetUsingAsCollateral memory _params
   ) internal view returns (bytes32) {
-    return
-      _typedDataHash(_gateway, vm.eip712HashStruct('SetUsingAsCollateral', abi.encode(_params)));
+    return _typedDataHash(_gateway, EIP712HashLib.hashStruct(_params));
   }
 
   function _getTypedDataHash(
     ISignatureGateway _gateway,
     EIP712Types.UpdateUserRiskPremium memory _params
   ) internal view returns (bytes32) {
-    return
-      _typedDataHash(_gateway, vm.eip712HashStruct('UpdateUserRiskPremium', abi.encode(_params)));
+    return _typedDataHash(_gateway, EIP712HashLib.hashStruct(_params));
   }
 
   function _getTypedDataHash(
     ISignatureGateway _gateway,
     EIP712Types.UpdateUserDynamicConfig memory _params
   ) internal view returns (bytes32) {
-    return
-      _typedDataHash(_gateway, vm.eip712HashStruct('UpdateUserDynamicConfig', abi.encode(_params)));
+    return _typedDataHash(_gateway, EIP712HashLib.hashStruct(_params));
   }
 
   function _typedDataHash(

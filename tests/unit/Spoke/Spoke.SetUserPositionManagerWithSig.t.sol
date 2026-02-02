@@ -3,6 +3,7 @@
 pragma solidity ^0.8.0;
 
 import 'tests/unit/Spoke/SpokeBase.t.sol';
+import {EIP712HashLib} from 'tests/utils/EIP712HashLib.sol';
 
 contract SpokeSetUserPositionManagerWithSigTest is SpokeBase {
   using SafeCast for *;
@@ -69,7 +70,7 @@ contract SpokeSetUserPositionManagerWithSigTest is SpokeBase {
   function test_setUserPositionManager_typeHash() public pure {
     assertEq(
       Constants.SET_USER_POSITION_MANAGER_TYPEHASH,
-      vm.eip712HashType('SetUserPositionManager')
+      EIP712HashLib.SET_USER_POSITION_MANAGER_TYPEHASH
     );
     assertEq(
       Constants.SET_USER_POSITION_MANAGER_TYPEHASH,

@@ -3,6 +3,7 @@
 pragma solidity ^0.8.0;
 
 import 'tests/unit/misc/SignatureGateway/SignatureGateway.Base.t.sol';
+import {EIP712HashLib} from 'tests/utils/EIP712HashLib.sol';
 
 contract SignatureGatewayConstantsTest is SignatureGatewayBaseTest {
   function test_constructor() public {
@@ -56,7 +57,7 @@ contract SignatureGatewayConstantsTest is SignatureGatewayBaseTest {
   }
 
   function test_supply_typeHash() public view {
-    assertEq(gateway.SUPPLY_TYPEHASH(), vm.eip712HashType('Supply'));
+    assertEq(gateway.SUPPLY_TYPEHASH(), EIP712HashLib.SUPPLY_TYPEHASH);
     assertEq(
       gateway.SUPPLY_TYPEHASH(),
       keccak256(
@@ -66,7 +67,7 @@ contract SignatureGatewayConstantsTest is SignatureGatewayBaseTest {
   }
 
   function test_withdraw_typeHash() public view {
-    assertEq(gateway.WITHDRAW_TYPEHASH(), vm.eip712HashType('Withdraw'));
+    assertEq(gateway.WITHDRAW_TYPEHASH(), EIP712HashLib.WITHDRAW_TYPEHASH);
     assertEq(
       gateway.WITHDRAW_TYPEHASH(),
       keccak256(
@@ -76,7 +77,7 @@ contract SignatureGatewayConstantsTest is SignatureGatewayBaseTest {
   }
 
   function test_borrow_typeHash() public view {
-    assertEq(gateway.BORROW_TYPEHASH(), vm.eip712HashType('Borrow'));
+    assertEq(gateway.BORROW_TYPEHASH(), EIP712HashLib.BORROW_TYPEHASH);
     assertEq(
       gateway.BORROW_TYPEHASH(),
       keccak256(
@@ -86,7 +87,7 @@ contract SignatureGatewayConstantsTest is SignatureGatewayBaseTest {
   }
 
   function test_repay_typeHash() public view {
-    assertEq(gateway.REPAY_TYPEHASH(), vm.eip712HashType('Repay'));
+    assertEq(gateway.REPAY_TYPEHASH(), EIP712HashLib.REPAY_TYPEHASH);
     assertEq(
       gateway.REPAY_TYPEHASH(),
       keccak256(
@@ -96,7 +97,7 @@ contract SignatureGatewayConstantsTest is SignatureGatewayBaseTest {
   }
 
   function test_setUsingAsCollateral_typeHash() public view {
-    assertEq(gateway.SET_USING_AS_COLLATERAL_TYPEHASH(), vm.eip712HashType('SetUsingAsCollateral'));
+    assertEq(gateway.SET_USING_AS_COLLATERAL_TYPEHASH(), EIP712HashLib.SET_USING_AS_COLLATERAL_TYPEHASH);
     assertEq(
       gateway.SET_USING_AS_COLLATERAL_TYPEHASH(),
       keccak256(
@@ -108,7 +109,7 @@ contract SignatureGatewayConstantsTest is SignatureGatewayBaseTest {
   function test_updateUserRiskPremium_typeHash() public view {
     assertEq(
       gateway.UPDATE_USER_RISK_PREMIUM_TYPEHASH(),
-      vm.eip712HashType('UpdateUserRiskPremium')
+      EIP712HashLib.UPDATE_USER_RISK_PREMIUM_TYPEHASH
     );
     assertEq(
       gateway.UPDATE_USER_RISK_PREMIUM_TYPEHASH(),
@@ -119,7 +120,7 @@ contract SignatureGatewayConstantsTest is SignatureGatewayBaseTest {
   function test_updateUserDynamicConfig_typeHash() public view {
     assertEq(
       gateway.UPDATE_USER_DYNAMIC_CONFIG_TYPEHASH(),
-      vm.eip712HashType('UpdateUserDynamicConfig')
+      EIP712HashLib.UPDATE_USER_DYNAMIC_CONFIG_TYPEHASH
     );
     assertEq(
       gateway.UPDATE_USER_DYNAMIC_CONFIG_TYPEHASH(),

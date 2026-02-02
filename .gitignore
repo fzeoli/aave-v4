@@ -1,4 +1,5 @@
 # build and cache
+artifacts/
 cache/
 out/
 
