@@ -37,6 +37,7 @@ import {WadRayMath} from 'src/libraries/math/WadRayMath.sol';
 import {MathUtils} from 'src/libraries/math/MathUtils.sol';
 import {PercentageMath} from 'src/libraries/math/PercentageMath.sol';
 import {EIP712Types} from 'src/libraries/types/EIP712Types.sol';
+import {EIP712HashLib} from 'tests/utils/EIP712HashLib.sol';
 import {Roles} from 'src/libraries/types/Roles.sol';
 import {Rescuable, IRescuable} from 'src/utils/Rescuable.sol';
 import {NoncesKeyed, INoncesKeyed} from 'src/utils/NoncesKeyed.sol';
@@ -2272,12 +2273,13 @@ abstract contract Base is Test {
     address proxyAdminOwner,
     bytes memory initData
   ) internal returns (address) {
-    vm.prank(deployer);
+    vm.startPrank(deployer);
     TransparentUpgradeableProxy proxy = new TransparentUpgradeableProxy(
       impl,
       proxyAdminOwner,
       initData
     );
+    vm.stopPrank();
     return address(proxy);
   }
 
@@ -2728,11 +2730,7 @@ abstract contract Base is Test {
   ) internal view returns (bytes32) {
     return
       keccak256(
-        abi.encodePacked(
-          '\x19\x01',
-          token.DOMAIN_SEPARATOR(),
-          vm.eip712HashStruct('Permit', abi.encode(permit))
-        )
+        abi.encodePacked('\x19\x01', token.DOMAIN_SEPARATOR(), EIP712HashLib.hashStruct(permit))
       );
   }
 
@@ -2745,7 +2743,7 @@ abstract contract Base is Test {
         abi.encodePacked(
           '\x19\x01',
           spoke.DOMAIN_SEPARATOR(),
-          vm.eip712HashStruct('SetUserPositionManager', abi.encode(setUserPositionManager))
+          EIP712HashLib.hashStruct(setUserPositionManager)
         )
       );
   }
